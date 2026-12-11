@@ -14,8 +14,6 @@
     .mode-card.active { border-color: #FF5A36; background-color: #FFF5F2; box-shadow: 0 0 0 2px #FF5A36; }
     .pill-btn.active { background-color: #0F172A; color: #FFFFFF; border-color: #0F172A; }
   </style>
-
-  <!-- Paste Meta Pixel & TikTok Pixel Base Code Here -->
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 
@@ -48,7 +46,6 @@
         </a>
       </div>
 
-      <!-- TRUST BADGES -->
       <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-300 font-medium">
         <span>✅ Muslim-Friendly / Custom Diet</span>
         <span>✅ 1-Click Waze & Maps</span>
@@ -91,7 +88,7 @@
     </div>
   </section>
 
-  <!-- SOCIAL PROOF (WHATSAPP TESTIMONIALS) -->
+  <!-- SOCIAL PROOF -->
   <section class="bg-slate-100 border-y border-slate-200 py-14 sm:py-16">
     <div class="max-w-5xl mx-auto px-4">
       <div class="text-center mb-10">
@@ -136,7 +133,7 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE SMART QUESTIONNAIRE + LIVE WEATHER CHECK -->
+  <!-- INTERACTIVE QUESTIONNAIRE + WEATHER CHECK -->
   <section id="planner" class="max-w-3xl mx-auto px-4 py-14 sm:py-16">
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-slate-950 text-white p-6 sm:p-8 text-center">
@@ -147,7 +144,7 @@
 
       <form id="tripForm" class="p-6 sm:p-8 space-y-8">
 
-        <!-- STEP 1: DESTINATION & DATES + WEATHER WIDGET -->
+        <!-- STEP 1 -->
         <div>
           <label class="block text-sm font-bold text-slate-800 mb-2">1. Where are you traveling?</label>
           <div class="flex flex-wrap gap-2 mb-3">
@@ -176,7 +173,6 @@
             </div>
           </div>
 
-          <!-- LIVE WEATHER INTELLIGENCE BOX -->
           <div id="weatherBox" class="hidden mt-4 rounded-2xl border p-4 transition-all">
             <div id="weatherLoading" class="hidden flex items-center gap-3 text-sm text-slate-600 font-medium">
               <svg class="animate-spin h-5 w-5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -189,7 +185,7 @@
           </div>
         </div>
 
-        <!-- STEP 2: MODE OF HOLIDAY -->
+        <!-- STEP 2 -->
         <div>
           <label class="block text-sm font-bold text-slate-800 mb-2">2. What's your travel mode?</label>
           <input type="hidden" id="travelMode" name="travelMode" value="Hardcore Foodie Hunt" />
@@ -227,7 +223,7 @@
           </div>
         </div>
 
-        <!-- STEP 3: DIETARY, TRANSPORT & BUDGET -->
+        <!-- STEP 3 -->
         <div class="grid sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Food & Dietary Preference</label>
@@ -256,7 +252,6 @@
           </div>
         </div>
 
-        <!-- OPTIONAL SMART TAGS -->
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-2">Optional Tailoring (Tick any that apply)</label>
           <div class="flex flex-wrap gap-3 text-xs text-slate-700">
@@ -287,7 +282,7 @@
           </div>
         </div>
 
-        <!-- STEP 4: CONTACT DETAILS -->
+        <!-- STEP 4 -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h3 class="font-bold text-sm text-slate-900">3. Where should we send your custom guide?</h3>
@@ -313,7 +308,7 @@
           </div>
         </div>
 
-        <!-- FPX CHECKOUT CTA -->
+        <!-- FPX CTA -->
         <div>
           <button type="submit" id="submitBtn"
             class="gradient-cta w-full text-white font-extrabold text-base sm:text-lg py-4 rounded-xl shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2">
@@ -356,10 +351,10 @@
     © 2026 CutiBudz. All rights reserved.
   </footer>
 
-  <!-- JAVASCRIPT: WEATHER CHECK + N8N SUBMISSION -->
+  <!-- JAVASCRIPT -->
   <script>
-    // REPLACE THIS WITH YOUR N8N PRODUCTION WEBHOOK URL
-    const N8N_WEBHOOK_URL = "https://n8n-production-4b32b597.up.railway.app/webhook-/cutibudz-order";
+    // Your exact n8n Production Webhook URL
+    const N8N_WEBHOOK_URL = "https://n8n-production-4b32b597.up.railway.app/webhook/cutibudz-order";
 
     let weatherSummaryForBackend = "Not checked";
     const cityInput = document.getElementById("cityInput");
@@ -497,29 +492,37 @@
         formData.get("extra_prayer"),
         formData.get("extra_accessibility"),
         formData.get("extra_hidden")
-      ].filter(Boolean);
+      ].filter(Boolean).join(", ");
 
-      let phone = payload.whatsapp.replace(/\D/g, "");
+      let phone = (payload.whatsapp || "").replace(/\D/g, "");
       if (phone.startsWith("0")) phone = "6" + phone;
       else if (!phone.startsWith("60") && phone.length <= 10) phone = "60" + phone;
       payload.whatsapp_normalized = phone;
       payload.weather_insight = weatherSummaryForBackend;
       payload.order_id = "CB-" + Math.floor(100000 + Math.random() * 900000);
 
-      if (N8N_WEBHOOK_URL === "YOUR_N8N_WEBHOOK_URL_HERE") {
-        alert("Demo Mode! Replace N8N_WEBHOOK_URL in index.html with your n8n Production URL.\n\nCaptured Payload:\n" + JSON.stringify(payload, null, 2));
-        btn.disabled = false;
-        btn.innerHTML = originalText;
-        return;
-      }
-
       try {
+        // Send as form-urlencoded (avoids Railway/n8n CORS preflight block)
         const res = await fetch(N8N_WEBHOOK_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: new URLSearchParams(payload)
         });
-        const data = await res.json();
+
+        const rawText = await res.text();
+
+        if (!res.ok) {
+          alert("Server error (" + res.status + "): " + rawText);
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+          return;
+        }
+
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          data = { status: "received", raw: rawText };
+        }
 
         if (data.payment_url) {
           window.location.href = data.payment_url;
@@ -528,12 +531,12 @@
           btn.disabled = false;
           btn.innerHTML = originalText;
         } else {
-          alert("Could not generate FPX link. Please message us on WhatsApp!");
+          alert("Response from n8n: " + rawText);
           btn.disabled = false;
           btn.innerHTML = originalText;
         }
       } catch (err) {
-        alert("Network error. Please check your connection and try again.");
+        alert("Connection issue (" + err.message + "). Make sure your n8n workflow is Published!");
         btn.disabled = false;
         btn.innerHTML = originalText;
       }
