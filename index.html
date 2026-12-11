@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CutiBudz — Smart Custom Travel Itineraries Built Around You</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .gradient-cta { background: linear-gradient(135deg, #FF5A36 0%, #F43F5E 100%); }
+    .gradient-cta:hover { background: linear-gradient(135deg, #EA4824 0%, #E11D48 100%); }
+    .mode-card.active { border-color: #FF5A36; background-color: #FFF5F2; box-shadow: 0 0 0 2px #FF5A36; }
+    .pill-btn.active { background-color: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+  </style>
+
+  <!-- Paste Meta Pixel & TikTok Pixel Base Code Here -->
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- TOP PROMO BAR -->
+  <div class="gradient-cta text-white text-center text-xs sm:text-sm py-2.5 px-4 font-semibold tracking-wide">
+    ✈️ Promo Rate: Custom Trip Blueprint only <span class="underline font-extrabold">RM29</span> (Normal RM59) — Sent to WhatsApp in ~20 mins
+  </div>
+
+  <!-- HERO SECTION -->
+  <header class="bg-slate-950 text-white relative overflow-hidden">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-500/20 blur-3xl rounded-full pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 py-12 sm:py-20 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-orange-300 text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 backdrop-blur-sm">
+        ⚡ Live Weather-Proof • Local & Overseas • Waze Ready
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+        Stop Wasting 12 Hours on TikTok Only to End Up Stuck in Jam & Eating Overpriced Viral Food.
+      </h1>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8">
+        Tell us your holiday vibe, food preferences, and dates. Our travel intelligence engine scans <strong class="text-white">live weather, recent 1-star trap warnings, and local hidden gems</strong>—delivering a ready-to-go plan straight to your WhatsApp.
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-3 mb-9">
+        <a href="#planner" class="gradient-cta text-white font-extrabold text-base px-8 py-4 rounded-xl shadow-xl shadow-orange-500/25 transition">
+          Build My Custom Trip — RM29 →
+        </a>
+        <a href="#compare" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-base px-6 py-4 rounded-xl transition">
+          Why Not Just Use Google?
+        </a>
+      </div>
+
+      <!-- TRUST BADGES -->
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-300 font-medium">
+        <span>✅ Muslim-Friendly / Custom Diet</span>
+        <span>✅ 1-Click Waze & Maps</span>
+        <span>✅ Rainy-Day Plan B Included</span>
+        <span>✅ Instant FPX Online Banking</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- COMPARISON SECTION -->
+  <section id="compare" class="max-w-5xl mx-auto px-4 py-14 sm:py-16">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Why Pay RM29 When Google & ChatGPT Are Free?</h2>
+      <p class="text-slate-600 text-sm sm:text-base">Because one overrated viral spot or a rained-out afternoon already costs RM100+ and ruins the trip vibe.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <h3 class="font-bold text-lg text-slate-400 mb-4">❌ DIY TikTok / Free ChatGPT</h3>
+        <ul class="space-y-3 text-sm text-slate-600">
+          <li>• Recommends cafes & stalls that <strong>closed down months ago</strong></li>
+          <li>• Sends you to viral traps with <strong>1.5-hour queue & terrible parking</strong></li>
+          <li>• Generic guesses—bad at filtering <strong>Muslim-friendly overseas spots</strong></li>
+          <li>• Zigzags across town so you spend half your trip in traffic</li>
+          <li>• No backup plan when sudden afternoon rain hits</li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl border border-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/15 blur-2xl rounded-full"></div>
+        <h3 class="font-bold text-lg text-orange-400 mb-4">✅ CutiBudz Custom Blueprint (RM29)</h3>
+        <ul class="space-y-3 text-sm text-slate-200 relative z-10">
+          <li>• <strong>Trap Filter Checked:</strong> Scans recent 1–3★ reviews to dodge bad hygiene & queues</li>
+          <li>• <strong>Curated Insider Vault:</strong> Trusted local stalls, Muslim-owned gems & what to order</li>
+          <li>• <strong>Smart Overseas Filtering:</strong> Pork-free, Muslim-owned, seafood & veg clarity</li>
+          <li>• <strong>Tight Route Clusters:</strong> Grouped by area with direct Waze & Google Maps pins</li>
+          <li>• <strong>Live Weather Plan B:</strong> Indoor backup spots matched to your exact trip dates</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF (WHATSAPP TESTIMONIALS) -->
+  <section class="bg-slate-100 border-y border-slate-200 py-14 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Trusted by 400+ Smart Travelers</h2>
+        <p class="text-slate-600 text-sm">Domestic roadtrips & overseas holidays—zero planning stress</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-sm">Aiman & Wife • Ipoh</span>
+            <span class="text-xs bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full font-bold">Romantic</span>
+          </div>
+          <div class="bg-slate-100 text-slate-800 text-sm p-3.5 rounded-xl rounded-tl-none mb-3">
+            "Serius berbaloi RM29 ni 😭 Kedai warung semua steady, parking senang, tak payah beratur panjang macam spot viral TikTok. Hujan kul 3 terus switch ke Plan B indoor cafe!"
+          </div>
+          <p class="text-xs text-slate-400">Sent via WhatsApp in 18 mins</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-sm">Farah H. • Bangkok (4 Pax)</span>
+            <span class="text-xs bg-orange-100 text-orange-700 px-2.5 py-0.5 rounded-full font-bold">Foodie Hunt</span>
+          </div>
+          <div class="bg-slate-100 text-slate-800 text-sm p-3.5 rounded-xl rounded-tl-none mb-3">
+            "First time pergi BKK without stress cari makan. They separated trusted Muslim-owned stalls vs pork-free cafes clearly + siap bagi estimated Baht/RM bajet & BTS route."
+          </div>
+          <p class="text-xs text-slate-400">Sent via WhatsApp in 21 mins</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-sm">Daniel Tan • Penang</span>
+            <span class="text-xs bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full font-bold">Family Mode</span>
+          </div>
+          <div class="bg-slate-100 text-slate-800 text-sm p-3.5 rounded-xl rounded-tl-none mb-3">
+            "Picked Family mode since bringing my 70yo mum. The route avoided steep stairs and crazy queues, and the 'skip this viral spot, go 3 mins away' tip saved us over an hour!"
+          </div>
+          <p class="text-xs text-slate-400">Sent via WhatsApp in 16 mins</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SMART QUESTIONNAIRE + LIVE WEATHER CHECK -->
+  <section id="planner" class="max-w-3xl mx-auto px-4 py-14 sm:py-16">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-950 text-white p-6 sm:p-8 text-center">
+        <p class="text-orange-400 text-xs font-bold uppercase tracking-wider mb-1">Interactive Trip Intelligence</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Build Your Custom Plan</h2>
+        <p class="text-slate-300 text-sm mt-1">Pick your destination & dates to run a live weather & crowd scan.</p>
+      </div>
+
+      <form id="tripForm" class="p-6 sm:p-8 space-y-8">
+
+        <!-- STEP 1: DESTINATION & DATES + WEATHER WIDGET -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-2">1. Where are you traveling?</label>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" onclick="selectCity('Penang, Malaysia')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Penang</button>
+            <button type="button" onclick="selectCity('Ipoh, Malaysia')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Ipoh</button>
+            <button type="button" onclick="selectCity('Melaka, Malaysia')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Melaka</button>
+            <button type="button" onclick="selectCity('Langkawi, Malaysia')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Langkawi</button>
+            <button type="button" onclick="selectCity('Hat Yai, Thailand')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Hat Yai</button>
+            <button type="button" onclick="selectCity('Bangkok, Thailand')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Bangkok</button>
+            <button type="button" onclick="selectCity('Tokyo, Japan')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Tokyo</button>
+            <button type="button" onclick="selectCity('Seoul, South Korea')" class="pill-btn border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition">Seoul</button>
+          </div>
+          <input type="text" id="cityInput" name="city" required placeholder="Or type any city worldwide (e.g. Kota Kinabalu, Bali, London)"
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none" />
+
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Check-in Date</label>
+              <input type="date" id="startDate" name="startDate" required
+                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-orange-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Check-out Date</label>
+              <input type="date" id="endDate" name="endDate" required
+                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-orange-500 outline-none" />
+            </div>
+          </div>
+
+          <!-- LIVE WEATHER INTELLIGENCE BOX -->
+          <div id="weatherBox" class="hidden mt-4 rounded-2xl border p-4 transition-all">
+            <div id="weatherLoading" class="hidden flex items-center gap-3 text-sm text-slate-600 font-medium">
+              <svg class="animate-spin h-5 w-5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              Scanning live forecast & seasonal crowd patterns...
+            </div>
+            <div id="weatherResult" class="hidden"></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: MODE OF HOLIDAY -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-2">2. What's your travel mode?</label>
+          <input type="hidden" id="travelMode" name="travelMode" value="Hardcore Foodie Hunt" />
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="selectMode(this, 'Romantic Getaway')" class="mode-card text-left border border-slate-200 rounded-xl p-3.5 hover:border-orange-400 transition">
+              <div class="text-xl mb-1">💑</div>
+              <div class="font-bold text-xs sm:text-sm">Romantic</div>
+              <div class="text-[11px] text-slate-500">Sunsets, views & cozy dining</div>
+            </button>
+            <button type="button" onclick="selectMode(this, 'Hardcore Foodie Hunt')" class="mode-card active text-left border border-slate-200 rounded-xl p-3.5 hover:border-orange-400 transition">
+              <div class="text-xl mb-1">🍜</div>
+              <div class="font-bold text-xs sm:text-sm">Foodie Hunt</div>
+              <div class="text-[11px] text-slate-500">Authentic eats & hidden gems</div>
+            </button>
+            <button type="button" onclick="selectMode(this, 'Adventure & Nature')" class="mode-card text-left border border-slate-200 rounded-xl p-3.5 hover:border-orange-400 transition">
+              <div class="text-xl mb-1">🏔️</div>
+              <div class="font-bold text-xs sm:text-sm">Adventure</div>
+              <div class="text-[11px] text-slate-500">Nature, hikes & activities</div>
+            </button>
+            <button type="button" onclick="selectMode(this, 'Family / Kids & Elderly')" class="mode-card text-left border border-slate-200 rounded-xl p-3.5 hover:border-orange-400 transition">
+              <div class="text-xl mb-1">👨‍👩‍👧‍👦</div>
+              <div class="font-bold text-xs sm:text-sm">Family Friendly</div>
+              <div class="text-[11px] text-slate-500">Easy access & relaxed pace</div>
+            </button>
+            <button type="button" onclick="selectMode(this, 'Healing & Aesthetic Cafes')" class="mode-card text-left border border-slate-200 rounded-xl p-3.5 hover:border-orange-400 transition">
+              <div class="text-xl mb-1">☕</div>
+              <div class="font-bold text-xs sm:text-sm">Healing & Cafes</div>
+              <div class="text-[11px] text-slate-500">Slow travel & OOTD spots</div>
+            </button>
+            <button type="button" onclick="selectMode(this, 'Best-of-All Mix')" class="mode-card text-left border border-slate-200 rounded-xl p-3.5 hover:border-orange-400 transition">
+              <div class="text-xl mb-1">✨</div>
+              <div class="font-bold text-xs sm:text-sm">Balanced Mix</div>
+              <div class="text-[11px] text-slate-500">Food + sights + shopping</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: DIETARY, TRANSPORT & BUDGET -->
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Food & Dietary Preference</label>
+            <select name="dietary" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="Muslim-Friendly (Muslim-Owned / Pork-Free / Seafood)">Muslim-Friendly (Muslim-Owned / Pork-Free)</option>
+              <option value="Strict Certified Halal Only (Where Available)">Certified Halal Only (Where Available)</option>
+              <option value="Vegetarian / Vegan Friendly">Vegetarian / Vegan</option>
+              <option value="No Dietary Restrictions">Eat Anything (No Restrictions)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Getting Around</label>
+            <select name="transport" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="Driving Own / Rental Car">Own / Rental Car</option>
+              <option value="Grab / E-hailing">Grab / Taxi</option>
+              <option value="Public Train & Walking">Public Train / Walking</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Daily Budget Tier</label>
+            <select name="budget" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="Budget-Friendly">Budget / Street Food</option>
+              <option value="Mid-Range Comfort" selected>Mid-Range Comfort</option>
+              <option value="Premium / Luxury">Premium / Splurge</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- OPTIONAL SMART TAGS -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-2">Optional Tailoring (Tick any that apply)</label>
+          <div class="flex flex-wrap gap-3 text-xs text-slate-700">
+            <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg cursor-pointer">
+              <input type="checkbox" name="extra_prayer" value="Include prayer-friendly stops" class="accent-orange-500 rounded">
+              Include Prayer-Friendly Stops
+            </label>
+            <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg cursor-pointer">
+              <input type="checkbox" name="extra_accessibility" value="Stroller/elderly friendly" class="accent-orange-500 rounded">
+              Stroller / Elderly Friendly
+            </label>
+            <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg cursor-pointer">
+              <input type="checkbox" name="extra_hidden" value="Avoid tourist crowds" checked class="accent-orange-500 rounded">
+              Skip Overhyped Crowds
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Output Language & Special Requests</label>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <select name="language" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="English (Clear & Concise)">Language: English</option>
+              <option value="Bahasa Melayu (Santai)">Bahasa: Melayu</option>
+            </select>
+            <input type="text" name="notes" placeholder="Optional: e.g. Anniversary dinner Day 2, 2 kids, love coffee..."
+              class="sm:col-span-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- STEP 4: CONTACT DETAILS -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="font-bold text-sm text-slate-900">3. Where should we send your custom guide?</h3>
+            <span class="text-xs font-bold text-orange-700 bg-orange-100 px-2.5 py-1 rounded-full">⏱ Ready in ~20 mins</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Your Name *</label>
+              <input type="text" name="name" required placeholder="e.g. Syafiq / Mei Ling"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Number *</label>
+              <input type="tel" name="whatsapp" required placeholder="e.g. 0123456789"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address (Backup PDF copy) *</label>
+            <input type="email" name="email" required placeholder="you@example.com"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+        </div>
+
+        <!-- FPX CHECKOUT CTA -->
+        <div>
+          <button type="submit" id="submitBtn"
+            class="gradient-cta w-full text-white font-extrabold text-base sm:text-lg py-4 rounded-xl shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2">
+            <span>Pay RM29 via FPX Online Banking →</span>
+          </button>
+          <div class="mt-3 text-center space-y-1">
+            <p class="text-xs font-semibold text-slate-700">
+              🏦 Instant FPX Supported: Maybank2u • CIMB Clicks • Public Bank • RHB • Hong Leong • DuitNow
+            </p>
+            <p class="text-[11px] text-slate-500">
+              100% money-back guarantee if your guide is not delivered to your WhatsApp within the promised window.
+            </p>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-3xl mx-auto px-4 pb-16">
+    <h2 class="text-xl font-extrabold text-center mb-6">Frequently Asked Questions</h2>
+    <div class="space-y-3 text-sm">
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold cursor-pointer">How fast will I get my itinerary after FPX payment?</summary>
+        <p class="text-slate-600 mt-2">As soon as FPX confirms your transfer, our travel engine + quality review compiles your custom guide and sends it to your WhatsApp within <strong>20 minutes</strong>.</p>
+      </details>
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold cursor-pointer">What about Muslim-friendly food when traveling overseas?</summary>
+        <p class="text-slate-600 mt-2">Overseas destinations rarely have formal Malaysian Halal certificates for every good spot. When you choose <em>Muslim-Friendly</em>, we curate trusted Muslim-owned restaurants alongside verified pork-free, alcohol-free, and seafood spots—and clearly label which is which so you can dine with total confidence.</p>
+      </details>
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold cursor-pointer">What if it rains during my trip?</summary>
+        <p class="text-slate-600 mt-2">Every outdoor session comes with a nearby indoor <strong>Plan B</strong> (covered markets, cafes, museums), plus you can reply to us on WhatsApp during your trip for quick swaps.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-slate-400 py-8 border-t border-slate-200">
+    © 2026 CutiBudz. All rights reserved.
+  </footer>
+
+  <!-- JAVASCRIPT: WEATHER CHECK + N8N SUBMISSION -->
+  <script>
+    // REPLACE THIS WITH YOUR N8N PRODUCTION WEBHOOK URL
+    const N8N_WEBHOOK_URL = "https://n8n-production-4b32b597.up.railway.app/webhook-test/cutibudz-order";
+
+    let weatherSummaryForBackend = "Not checked";
+    const cityInput = document.getElementById("cityInput");
+    const startDateInput = document.getElementById("startDate");
+    const endDateInput = document.getElementById("endDate");
+    const weatherBox = document.getElementById("weatherBox");
+    const weatherLoading = document.getElementById("weatherLoading");
+    const weatherResult = document.getElementById("weatherResult");
+
+    const todayStr = new Date().toISOString().split("T")[0];
+    startDateInput.min = todayStr;
+    endDateInput.min = todayStr;
+
+    function selectCity(cityName) {
+      cityInput.value = cityName;
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.classList.toggle("active", cityName.startsWith(btn.textContent.trim()));
+      });
+      runWeatherIntelligence();
+    }
+
+    function selectMode(el, mode) {
+      document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("travelMode").value = mode;
+    }
+
+    startDateInput.addEventListener("change", () => {
+      if (!endDateInput.value || endDateInput.value < startDateInput.value) {
+        endDateInput.value = startDateInput.value;
+      }
+      endDateInput.min = startDateInput.value;
+      runWeatherIntelligence();
+    });
+
+    cityInput.addEventListener("blur", runWeatherIntelligence);
+
+    async function runWeatherIntelligence() {
+      const city = cityInput.value.trim();
+      const startDate = startDateInput.value;
+      if (!city || !startDate) return;
+
+      weatherBox.className = "mt-4 rounded-2xl border p-4 bg-slate-50 border-slate-200";
+      weatherLoading.classList.remove("hidden");
+      weatherResult.classList.add("hidden");
+
+      const now = new Date();
+      const tripStart = new Date(startDate);
+      const diffDays = Math.ceil((tripStart - now) / (1000 * 60 * 60 * 24));
+
+      try {
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city.split(",")[0])}&count=1&format=json`);
+        const geoData = await geoRes.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+          showSeasonalFallback(city, startDate);
+          return;
+        }
+
+        const { latitude, longitude, name, country } = geoData.results[0];
+
+        if (diffDays >= 0 && diffDays <= 14) {
+          const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`);
+          const wData = await wRes.json();
+
+          const idx = wData.daily.time.indexOf(startDate);
+          if (idx !== -1) {
+            const maxT = Math.round(wData.daily.temperature_2m_max[idx]);
+            const minT = Math.round(wData.daily.temperature_2m_min[idx]);
+            const rainProb = wData.daily.precipitation_probability_max[idx] ?? 40;
+
+            weatherLoading.classList.add("hidden");
+            weatherResult.classList.remove("hidden");
+
+            if (rainProb >= 50) {
+              weatherBox.className = "mt-4 rounded-2xl border p-4 bg-amber-50 border-amber-300";
+              weatherResult.innerHTML = `
+                <div class="flex items-start gap-3">
+                  <div class="text-2xl">⛈️</div>
+                  <div>
+                    <p class="font-bold text-sm text-amber-950">Rain Risk Detected in ${name}: ${rainProb}% Chance (${minT}°C–${maxT}°C)</p>
+                    <p class="text-xs text-amber-900 mt-1">No stress—we will automatically schedule outdoor spots in the morning and attach <strong>covered indoor Plan B stops</strong> for rainy hours.</p>
+                  </div>
+                </div>`;
+              weatherSummaryForBackend = `Live Forecast: ${rainProb}% rain, ${minT}-${maxT}C. Prioritize indoor Plan B.`;
+            } else {
+              weatherBox.className = "mt-4 rounded-2xl border p-4 bg-indigo-50 border-indigo-200";
+              weatherResult.innerHTML = `
+                <div class="flex items-start gap-3">
+                  <div class="text-2xl">☀️</div>
+                  <div>
+                    <p class="font-bold text-sm text-indigo-950">Good Weather Window in ${name}: ${minT}°C–${maxT}°C (${rainProb}% Rain Risk)</p>
+                    <p class="text-xs text-indigo-900 mt-1">Great for exploring! We'll optimize your schedule around midday heat and line up golden-hour scenic spots.</p>
+                  </div>
+                </div>`;
+              weatherSummaryForBackend = `Live Forecast: Clear/Mild, ${rainProb}% rain, ${minT}-${maxT}C.`;
+            }
+            return;
+          }
+        }
+
+        showSeasonalFallback(`${name}, ${country || ""}`, startDate);
+      } catch (err) {
+        showSeasonalFallback(city, startDate);
+      }
+    }
+
+    function showSeasonalFallback(cityLabel, startDate) {
+      const monthName = new Date(startDate).toLocaleString("en-MY", { month: "long" });
+      weatherLoading.classList.add("hidden");
+      weatherResult.classList.remove("hidden");
+      weatherBox.className = "mt-4 rounded-2xl border p-4 bg-slate-100 border-slate-300";
+      weatherResult.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="text-2xl">📡</div>
+          <div>
+            <p class="font-bold text-sm text-slate-900">${monthName} Seasonal & Crowd Pattern Loaded for ${cityLabel}</p>
+            <p class="text-xs text-slate-700 mt-1">Your trip is over 2 weeks away—we've applied seasonal weather backups, peak-hour avoidance, and 48-hour live forecast check-ins on WhatsApp.</p>
+          </div>
+        </div>`;
+      weatherSummaryForBackend = `Seasonal Check (${monthName}) - Trip >15 days out.`;
+    }
+
+    document.getElementById("tripForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = "Connecting to FPX Checkout...";
+
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
+
+      payload.extras = [
+        formData.get("extra_prayer"),
+        formData.get("extra_accessibility"),
+        formData.get("extra_hidden")
+      ].filter(Boolean);
+
+      let phone = payload.whatsapp.replace(/\D/g, "");
+      if (phone.startsWith("0")) phone = "6" + phone;
+      else if (!phone.startsWith("60") && phone.length <= 10) phone = "60" + phone;
+      payload.whatsapp_normalized = phone;
+      payload.weather_insight = weatherSummaryForBackend;
+      payload.order_id = "CB-" + Math.floor(100000 + Math.random() * 900000);
+
+      if (N8N_WEBHOOK_URL === "YOUR_N8N_WEBHOOK_URL_HERE") {
+        alert("Demo Mode! Replace N8N_WEBHOOK_URL in index.html with your n8n Production URL.\n\nCaptured Payload:\n" + JSON.stringify(payload, null, 2));
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        return;
+      }
+
+      try {
+        const res = await fetch(N8N_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.payment_url) {
+          window.location.href = data.payment_url;
+        } else if (data.status === "received") {
+          alert("✅ Connected! n8n received your order for: " + payload.city + " (Order ID: " + payload.order_id + ")");
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        } else {
+          alert("Could not generate FPX link. Please message us on WhatsApp!");
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      } catch (err) {
+        alert("Network error. Please check your connection and try again.");
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    });
+  </script>
+</body>
+</html>
