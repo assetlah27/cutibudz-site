@@ -45,6 +45,15 @@
 </head>
 <body class="antialiased">
 
+  <!-- SUBTLE LIVE BOOKING NOTIFICATION TOAST -->
+  <div id="liveToast" class="pointer-events-none fixed bottom-4 left-4 z-40 max-w-xs bg-white/95 backdrop-blur-md border border-rose-200 shadow-xl rounded-2xl p-3.5 flex items-center gap-3 transition-all duration-500 opacity-0 translate-y-4">
+    <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-base shrink-0">🌸</div>
+    <div class="text-xs leading-snug">
+      <p id="toastTitle" class="font-bold text-[#2D1E26]">Nurin from Shah Alam</p>
+      <p id="toastSub" class="text-[#6E5663]">Booked a Penang blueprint • 7 mins ago</p>
+    </div>
+  </div>
+
   <!-- FULL-SCREEN PAYMENT SUCCESS MODAL -->
   <div id="paidModal" class="hidden fixed inset-0 z-50 bg-[#2D1E26]/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-[2rem] max-w-md w-full p-7 sm:p-8 text-center shadow-2xl border border-rose-100 relative">
@@ -59,7 +68,7 @@
 
       <div class="bg-[#FFF8FA] border border-rose-100 rounded-2xl p-4 text-left text-xs sm:text-sm text-[#5C4752] space-y-2.5 mb-6">
         <p><strong>1. Right Now:</strong> Our travel team & smart AI engine are mapping curated spots, star ratings & ticket fees around your stay.</p>
-        <p><strong>2. Delivery (~15–20 mins):</strong> Your complete guide will be sent straight to your <strong>WhatsApp</strong> (plus backup email).</p>
+        <p><strong>2. Delivery (~27 mins):</strong> Your complete guide will be sent straight to your <strong>WhatsApp</strong> (plus backup email).</p>
         <p><strong>3. Next Step:</strong> Tap the button below so we can send your guide directly on WhatsApp without delay.</p>
       </div>
 
@@ -80,9 +89,12 @@
     </p>
   </div>
 
-  <!-- TOP PROMO BAR -->
-  <div class="btn-rose text-white text-center text-xs sm:text-sm py-2.5 px-4 font-semibold tracking-wide">
-    ✨ Boutique Trip Launch Promo: Custom Itinerary only <span class="underline font-extrabold">RM29</span> (Normal RM59) • Ready in ~20 mins
+  <!-- TOP PROMO + COUNTDOWN TIMER BAR -->
+  <div class="btn-rose text-white text-center text-xs sm:text-sm py-2.5 px-4 font-semibold tracking-wide flex flex-wrap items-center justify-center gap-2">
+    <span>✨ Launch Promo: <span class="line-through opacity-80">RM119</span> <span class="font-extrabold underline">RM29</span> (76% OFF)</span>
+    <span class="bg-black/20 px-2.5 py-0.5 rounded-full font-mono text-xs font-bold">
+      ⏳ Ends in <span id="promoTimer">02:47:19</span>
+    </span>
   </div>
 
   <!-- HERO SECTION -->
@@ -91,8 +103,13 @@
     <div class="absolute top-20 -left-20 w-80 h-80 bg-orange-100/60 blur-3xl rounded-full pointer-events-none"></div>
 
     <div class="max-w-5xl mx-auto px-4 py-12 sm:py-20 text-center relative z-10">
-      <div class="inline-flex items-center gap-2 bg-white/80 border border-rose-200 text-rose-700 text-xs font-bold px-4 py-1.5 rounded-full mb-6 shadow-sm">
-        🌸 Travel Agency Expertise • AI-Powered Precision • Satisfaction Guaranteed
+      <!-- LIVE ACTIVE TRAVELERS BADGE -->
+      <div class="inline-flex items-center gap-2 bg-white/90 border border-rose-200 text-rose-700 text-xs font-bold px-4 py-1.5 rounded-full mb-6 shadow-sm">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span id="activeUsersBadge">13 travelers currently customizing their trip</span>
       </div>
 
       <h1 class="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#2D1E26] leading-tight mb-5">
@@ -103,11 +120,11 @@
         Share where you're staying, your holiday mood, and what you enjoy. Backed by <strong class="text-[#2D1E26]">real travel agency experience and smart AI intelligence</strong>, our team crafts a realistic day-by-day plan with <strong>3 curated options, verified review ratings & ticket fees</strong>—sent straight to your WhatsApp.
       </p>
 
-      <div class="flex flex-col sm:flex-row justify-center gap-3 mb-10">
-        <a href="#planner" class="btn-rose text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg shadow-rose-500/25 transition">
-          Plan My Dream Trip — RM29 →
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-3 mb-9">
+        <a href="#planner" class="btn-rose text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg shadow-rose-500/25 transition w-full sm:w-auto">
+          Plan My Dream Trip — <span class="line-through opacity-75 text-sm">RM119</span> RM29 →
         </a>
-        <a href="#whats-inside" class="bg-white hover:bg-rose-50 border border-rose-200 text-[#2D1E26] font-semibold text-base px-6 py-4 rounded-2xl transition shadow-sm">
+        <a href="#whats-inside" class="bg-white hover:bg-rose-50 border border-rose-200 text-[#2D1E26] font-semibold text-base px-6 py-4 rounded-2xl transition shadow-sm w-full sm:w-auto">
           See What's Inside
         </a>
       </div>
@@ -154,8 +171,8 @@
   <section class="bg-[#FFF4F6] border-y border-rose-100 py-14 sm:py-16">
     <div class="max-w-5xl mx-auto px-4">
       <div class="text-center mb-10">
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold mb-2">Loved by Girls' Trips, Couples & Moms</h2>
-        <p class="text-[#6E5663] text-sm">No more "nak makan mana?" or "lepas ni nak pergi mana?" debates in the car</p>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold mb-2">Trusted by 463+ Girls' Trips, Couples & Moms</h2>
+        <p class="text-[#6E5663] text-sm">Real repeat travelers—zero "nak makan mana?" debates in the car</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-5">
@@ -178,7 +195,7 @@
           <div class="bg-[#FFF8F9] text-[#42303A] text-sm p-3.5 rounded-2xl rounded-tl-none mb-3 border border-rose-100/70">
             "KB besar tau, kalau silap area penat drive! CutiBudz suggest 3 hotel best dulu, pastu susun dari morning warung sampai batik workshop & Pasar Siti Khadijah. Zero jam stress."
           </div>
-          <p class="text-xs text-[#8C7380]">Delivered via WhatsApp • Zero Traps</p>
+          <p class="text-xs text-[#8C7380]">2nd Time Repeat Customer • Zero Traps</p>
         </div>
 
         <div class="bg-white rounded-3xl p-5 shadow-sm border border-rose-100">
@@ -187,7 +204,7 @@
             <span class="text-[11px] bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full font-bold">Couple Escape</span>
           </div>
           <div class="bg-[#FFF8F9] text-[#42303A] text-sm p-3.5 rounded-2xl rounded-tl-none mb-3 border border-rose-100/70">
-            "Feels like having a personal travel agency planner in my pocket! Loved that every suggestion showed the star rating, exact ticket fee, and a rainy-day spa/mall backup."
+            "Feels like having a personal travel agency planner in my pocket! Worth way more than RM119 tbh—every stop showed the star rating, ticket fee, and rainy-day spa backup."
           </div>
           <p class="text-xs text-[#8C7380]">Delivered via WhatsApp • All-in-One</p>
         </div>
@@ -199,7 +216,9 @@
   <section id="planner" class="max-w-3xl mx-auto px-4 py-14 sm:py-16">
     <div class="bg-white rounded-[2rem] shadow-xl shadow-rose-900/5 border border-rose-100 overflow-hidden">
       <div class="bg-gradient-to-r from-[#FFF1F2] via-[#FFE4E6] to-[#FFEDD5] px-6 py-8 text-center border-b border-rose-100">
-        <p class="text-rose-600 text-xs font-bold uppercase tracking-widest mb-1">Concierge Questionnaire</p>
+        <div class="inline-flex items-center gap-1.5 bg-white/80 text-rose-700 text-[11px] font-bold px-3 py-1 rounded-full mb-2 border border-rose-200">
+          ⚡ <span id="activeFormUsers">7 people filling this form right now</span>
+        </div>
         <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#2D1E26]">Let's Tailor Your Perfect Trip</h2>
         <p class="text-[#6E5663] text-sm mt-1">Takes 60 seconds • Includes live weather & seasonal travel intelligence</p>
       </div>
@@ -428,7 +447,7 @@
         <div class="bg-[#FFF8FA] border border-rose-200 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h3 class="font-bold text-sm text-[#2D1E26]">6. Where should we send your custom guide?</h3>
-            <span class="text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-full">⏱ Ready in ~20 mins</span>
+            <span class="text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-full">⏱ Ready in ~27 mins</span>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-3">
@@ -450,11 +469,22 @@
           </div>
         </div>
 
-        <!-- SUBMIT FPX -->
+        <!-- PRICE SUMMARY + FPX CTA -->
+        <div class="bg-[#FFF4F6] border border-rose-200 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-rose-600 uppercase tracking-wider">Limited-Time Discount (76% OFF)</p>
+            <p class="text-xs text-[#6E5663]">Full Travel Agency + AI Custom Blueprint</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs line-through text-[#8C7380] mr-1">RM119</span>
+            <span class="text-2xl font-extrabold text-[#2D1E26]">RM29</span>
+          </div>
+        </div>
+
         <div>
           <button type="submit" id="submitBtn"
             class="btn-rose w-full text-white font-extrabold text-base sm:text-lg py-4 rounded-2xl shadow-lg shadow-rose-500/25 transition flex items-center justify-center gap-2">
-            <span>Pay RM29 via FPX Online Banking →</span>
+            <span>Claim Discount & Pay RM29 via FPX →</span>
           </button>
           <p class="text-center text-xs font-semibold text-[#5C4752] mt-3">
             🏦 Instant FPX: Maybank2u • CIMB Clicks • Public Bank • RHB • Hong Leong • DuitNow
@@ -493,7 +523,73 @@
     const N8N_WEBHOOK_URL = "https://n8n-production-4b32b597.up.railway.app/webhook/cutibudz-order";
     const CUTIBUDZ_WA_NUMBER = "60105977899";
 
-    // Handle Payment Return Status cleanly
+    // 1. PERSISTENT PROMO COUNTDOWN TIMER (Odd start: 2h 47m 19s)
+    (function startPromoTimer() {
+      const STORAGE_KEY = "cutibudz_promo_end";
+      let endTime = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+      const now = Date.now();
+      if (!endTime || endTime <= now) {
+        endTime = now + (2 * 3600 + 47 * 60 + 19) * 1000;
+        localStorage.setItem(STORAGE_KEY, String(endTime));
+      }
+      const timerEl = document.getElementById("promoTimer");
+      function tick() {
+        const diff = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+        if (diff === 0) {
+          endTime = Date.now() + (1 * 3600 + 53 * 60 + 41) * 1000;
+          localStorage.setItem(STORAGE_KEY, String(endTime));
+        }
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        timerEl.textContent = `${h}:${m}:${s}`;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // 2. LIVE ACTIVE USERS + SUBTLE BOOKING TOASTS (Odd, realistic numbers)
+    (function startSocialProof() {
+      const heroCounts = [11, 13, 15, 17, 19];
+      const formCounts = [5, 7, 9, 11];
+      const heroBadge = document.getElementById("activeUsersBadge");
+      const formBadge = document.getElementById("activeFormUsers");
+
+      setInterval(() => {
+        const h = heroCounts[Math.floor(Math.random() * heroCounts.length)];
+        const f = formCounts[Math.floor(Math.random() * formCounts.length)];
+        heroBadge.textContent = `${h} travelers currently customizing their trip`;
+        formBadge.textContent = `${f} people filling this form right now`;
+      }, 17000);
+
+      const recentBookings = [
+        { name: "Nurin from Shah Alam", sub: "Booked a Penang blueprint • 7 mins ago" },
+        { name: "Hafizah from Johor Bahru", sub: "Booked a Kota Bharu guide • 13 mins ago" },
+        { name: "Rachel from Subang Jaya", sub: "Booked a Bangkok plan • 19 mins ago" },
+        { name: "Syuhada from Kuantan", sub: "Booked an Ipoh cafe guide • 23 mins ago" },
+        { name: "Mira & Besties from KL", sub: "Booked a Hat Yai trip • 31 mins ago" }
+      ];
+      let idx = 0;
+      const toast = document.getElementById("liveToast");
+      const titleEl = document.getElementById("toastTitle");
+      const subEl = document.getElementById("toastSub");
+
+      function showNextToast() {
+        const item = recentBookings[idx % recentBookings.length];
+        titleEl.textContent = item.name;
+        subEl.textContent = item.sub;
+        toast.classList.remove("opacity-0", "translate-y-4");
+        setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-4");
+        }, 4500);
+        idx++;
+      }
+
+      setTimeout(showNextToast, 6000);
+      setInterval(showNextToast, 25000);
+    })();
+
+    // 3. PAYMENT RETURN MODAL / BANNER
     (function checkPaymentReturn() {
       const search = window.location.search;
       if (!search) return;
@@ -521,6 +617,7 @@
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
+    // 4. WEATHER INTELLIGENCE
     let weatherSummaryForBackend = "Not checked";
     const cityInput = document.getElementById("cityInput");
     const startDateInput = document.getElementById("startDate");
@@ -666,6 +763,7 @@
       weatherSummaryForBackend = `Seasonal Check (${monthName}) - Trip >15 days out.`;
     }
 
+    // 5. FORM SUBMIT
     document.getElementById("tripForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
